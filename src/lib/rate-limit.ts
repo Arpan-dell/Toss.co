@@ -21,6 +21,7 @@ export const LIMITS = {
   resetRequestAccount: { limit: 3, windowSec: 60 * 60 }, // and per account
   resetSubmitIp: { limit: 10, windowSec: 60 * 60 },
   basketRequestIp: { limit: 3, windowSec: 60 * 60 }, // "Get a basket" requests
+  leadIp: { limit: 3, windowSec: 60 * 60 }, // business enquiries from the home page pop-up
   deletionRequestIp: { limit: 3, windowSec: 60 * 60 }, // data deletion requests
   booking: { limit: 6, windowSec: 60 * 60 }, // pickups a customer books online, per account
   roundBag: { limit: 60, windowSec: 60 * 60 }, // bags a driver adds at a hostel, per driver

@@ -12,7 +12,6 @@ import { appHref } from "@/lib/hosts";
 const LINKS = [
   { label: "The basket", href: "#basket" },
   { label: "How it works", href: "#how" },
-  { label: "Inside Toss", href: "#inside" },
   { label: "Who it's for", href: "#roles" },
   { label: "Find a laundry", href: "/laundries" },
 ];

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge, Card, EmptyState, PageTitle, StatTile } from "@/components/ui";
-import { setBusinessSuspended } from "@/lib/actions/owner";
-import { getPlatformSettings, listSubscriptionPayments, listTenantStats, listTenants } from "@/lib/data";
+import { setBusinessSuspended, setLeadsPopup } from "@/lib/actions/owner";
+import { getPlatformSettings, getPublicPlan, listSubscriptionPayments, listTenantStats, listTenants } from "@/lib/data";
 import { formatDate, formatINR } from "@/lib/format";
 import { planState, type PlanState } from "@/lib/plan";
 import { requireRole } from "@/lib/session";
@@ -13,6 +13,7 @@ import { moneyIn } from "@/lib/region-format";
 import { platformGatewayName } from "@/lib/gateway-payments";
 import { countryOf } from "@/lib/regions";
 import { TrialControls } from "./trial-controls";
+import { LEAD_KINDS } from "@/lib/lead-kinds";
 
 export const metadata: Metadata = { title: "Businesses" };
 
@@ -35,6 +36,14 @@ export default async function OwnerHome() {
   const { data: requests } = isSupabaseConfigured()
     ? await supabaseAdmin().from("basket_requests").select("id, name, phone, email, city, colour, quantity, message, created_at").order("created_at", { ascending: false }).limit(20)
     : { data: [] };
+  // business enquiries from the home page pop-up, and whether the pop-up is on
+  const [{ data: leads }, publicPlan] = await Promise.all([
+    isSupabaseConfigured()
+      ? supabaseAdmin().from("business_leads").select("id, name, business, kind, phone, email, city, message, created_at").order("created_at", { ascending: false }).limit(30)
+      : Promise.resolve({ data: [] }),
+    getPublicPlan(),
+  ]);
+  const popupOn = !!publicPlan?.leadsPopup;
   const rows = tenants.map((t) => ({ t, plan: planState(t), s: stats.get(t.id) }));
   const paying = rows.filter((r) => r.plan.state === "ACTIVE").length;
   const payOnline = await platformGatewayName("INR");
@@ -119,6 +128,53 @@ export default async function OwnerHome() {
               </tbody>
             </table>
           </div>
+        )}
+      </Card>
+
+      <Card
+        title="Business enquiries"
+        action={
+          <OptimisticForm action={setLeadsPopup} done={popupOn ? "Pop-up off" : "Pop-up on"}>
+            <input type="hidden" name="on" value={popupOn ? "0" : "1"} />
+            <button className={`rounded-full border px-3 py-1 text-xs font-medium ${popupOn ? "border-good/40 text-good" : "border-border-strong text-muted"} hover:bg-ink/5`}>
+              Website pop-up: {popupOn ? "On" : "Off"}
+            </button>
+          </OptimisticForm>
+        }
+      >
+        {!leads?.length ? (
+          <EmptyState>
+            No enquiries yet. They come from the &quot;Own a hotel or a business?&quot; pop-up on the home page, and each one is emailed to you too.
+          </EmptyState>
+        ) : (
+          <ul className="divide-y divide-border">
+            {leads.map((r) => (
+              <li key={r.id as number} className="flex flex-wrap items-start gap-x-6 gap-y-1 py-3 text-sm first:pt-0 last:pb-0">
+                <div className="min-w-[200px] flex-1">
+                  <p className="font-medium">
+                    {r.business as string} <span className="font-normal text-secondary">· {r.name as string}</span>
+                    {r.city ? <span className="font-normal text-secondary"> · {r.city as string}</span> : null}
+                  </p>
+                  <p className="text-secondary">
+                    <a href={`tel:${r.phone as string}`} className="hover:underline">
+                      {formatPhone(r.phone as string)}
+                    </a>
+                    {r.email ? (
+                      <>
+                        {" · "}
+                        <a href={`mailto:${r.email as string}`} className="hover:underline">
+                          {r.email as string}
+                        </a>
+                      </>
+                    ) : null}
+                  </p>
+                  {r.message ? <p className="mt-1 text-xs text-muted italic">“{r.message as string}”</p> : null}
+                </div>
+                <Badge tone="info">{LEAD_KINDS[r.kind as keyof typeof LEAD_KINDS] ?? (r.kind as string)}</Badge>
+                <p className="w-24 text-right text-xs text-muted">{formatDate(r.created_at as string)}</p>
+              </li>
+            ))}
+          </ul>
         )}
       </Card>
 

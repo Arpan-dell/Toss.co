@@ -3,7 +3,7 @@ import { BasketShowcase } from "@/components/site/basket-showcase";
 import { BotDemo } from "@/components/site/bot-demo";
 import { GetBasket } from "@/components/site/get-basket";
 import { HeroOrbit } from "@/components/site/hero-orbit";
-import { InsideGallery } from "@/components/site/inside-gallery";
+import { LeadPopup } from "@/components/site/lead-popup";
 import { ManagerPricing } from "@/components/site/manager-pricing";
 import { CreditOffer } from "@/components/site/credit-offer";
 import { Manifesto } from "@/components/site/manifesto";
@@ -18,7 +18,6 @@ import { getPublicPlan } from "@/lib/data";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { appHref } from "@/lib/hosts";
 
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
@@ -95,23 +94,6 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="inside" className="mx-auto max-w-[1400px] scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <Reveal as="h2" className="text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.05] font-black tracking-tight">
-              Inside Toss
-            </Reveal>
-            <Reveal delay={0.1}>
-              <a href={appHref("/login")} className="group inline-flex items-center gap-2 text-sm text-secondary transition-colors hover:text-fg">
-                Sign in to your dashboard
-                <span className="transition-transform group-hover:translate-x-1">→</span>
-              </a>
-            </Reveal>
-          </div>
-          <Reveal delay={0.1}>
-            <Suspense><InsideGallery /></Suspense>
-            <p className="mt-3 text-xs text-muted">Real Toss screens, shown with a demo laundry&apos;s data.</p>
-          </Reveal>
-        </section>
 
         <section id="roles" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-32 sm:px-6 lg:px-8">
           <Reveal as="h2" className="mb-14 max-w-3xl text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.05] font-black tracking-tight">
@@ -154,6 +136,8 @@ export default async function Home() {
 
       <SiteFooter logo={<Logo variant="full" className="h-14" />} />
       <Suspense><SiteDock /></Suspense>
+      {/* switched on and off from the owner dashboard */}
+      {plan?.leadsPopup && <LeadPopup />}
     </div>
   );
 }

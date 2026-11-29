@@ -367,6 +367,28 @@ export const customerBasketRequestReceived = (r: { name: string; colour: string;
     }),
   );
 
+/** A business asked about Toss through the home page pop-up. */
+export const ownerBusinessLead = (r: { name: string; business: string; kind: string; phone: string; email?: string; city?: string; message?: string }) =>
+  mail(
+    `Business enquiry: ${r.business} (${r.kind})`,
+    layout({
+      preheader: `${r.name} from ${r.business} wants to hear about Toss.`,
+      heading: "A business wants to hear about Toss",
+      paragraphs: [
+        `${e(r.name)} from <b>${e(r.business)}</b> filled in the enquiry form on the website. Call them${r.email ? " or reply to this email" : ""}.`,
+        ...(r.message ? [`<i>“${e(r.message)}”</i>`] : []),
+      ],
+      rows: [
+        ["Name", r.name],
+        ["Business", r.business],
+        ["Type", r.kind],
+        ["Mobile", r.phone],
+        ...(r.email ? ([["Email", r.email]] as Row[]) : []),
+        ...(r.city ? ([["City / area", r.city]] as Row[]) : []),
+      ],
+    }),
+  );
+
 /** Daily: supplies that dropped below the level the manager set (Toss Pro). */
 export const managerLowStock = (p: { business: string; items: { name: string; left: string; reorder?: string }[] }) =>
   mail(

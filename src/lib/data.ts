@@ -366,6 +366,8 @@ export type PublicPlan = {
   creditPerKg: number;
   creditMaxPct: number;
   creditValidDays: number;
+  /** the "are you a business?" pop-up on the home page (owner dashboard switch) */
+  leadsPopup: boolean;
 };
 export async function getPublicPlan(): Promise<PublicPlan | null> {
   if (!isSupabaseConfigured()) return null;
@@ -395,6 +397,7 @@ async function loadPublicPlan(): Promise<PublicPlan> {
     creditPerKg: Number(data.credit_per_kg) || 0,
     creditMaxPct: Number(data.credit_max_pct) || 0,
     creditValidDays: Number(data.credit_valid_days) || 0,
+    leadsPopup: data.leads_popup === true, // off until migration 0044 adds the column
   };
 }
 

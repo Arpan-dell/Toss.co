@@ -72,6 +72,16 @@ export async function setBusinessSuspended(formData: FormData) {
   revalidatePath("/owner", "layout");
 }
 
+// The "are you a business?" pop-up on the home page: the owner switches it on and off.
+export async function setLeadsPopup(formData: FormData) {
+  await requireOwner();
+  const { error } = await supabaseAdmin().from("platform_settings").update({ leads_popup: text(formData, "on") === "1" }).eq("id", 1);
+  if (error) throw new Error(friendlyError(error));
+  await invalidate(KEYS.publicPlan);
+  revalidatePath("/"); // the home page is static: rebuild it so the switch shows at once
+  revalidatePath("/owner");
+}
+
 // The owner's trial controls on the Businesses page (the logic is in lib/trial.ts, shared with the assistant).
 export async function extendTrial(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireOwner();

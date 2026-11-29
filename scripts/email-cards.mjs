@@ -18,13 +18,14 @@ const logo = (dark) =>
 const NEW = {
   custom: {
     id: "customise", bg: "linear-gradient(150deg,#334155 0%,#0f172a 100%)", dark: true, kick: "Made for your business",
-    title: "Your portal, your way.",
-    text: "Switch on what you need and set it up the way you work. Need something more? Our team will build it for you.",
-    art: `<div class="panel set">
-      <p class="ph-h">${ic("sliders-horizontal")} How you work</p>
-      ${[["Weigh clothes", "At the door"], ["Delivery back home", true], ["Hostel & PG rounds", true], ["Win-back offers", true], ["Your rate per kg", "₹50"], ["Pickup area", "5 km"]]
-        .map(([a, b]) => `<p class="row"><span>${a}</span>${b === true ? '<i class="sw"></i>' : `<em>${b}</em>`}</p>`).join("")}
-      <p class="ask">${ic("wrench")} Something else? <b>We build it for you.</b></p>
+    title: "Built just for your business.",
+    text: "Need more? We take the Toss portal, add what your business needs and set it up as your own version.",
+    art: `<div class="eq">
+      <div class="tile">${ic("squares-four")}<div><b>The Toss portal</b><span>Everything you see in these cards</span></div></div>
+      <span class="op">+</span>
+      <div class="tile">${ic("wrench")}<div><b>Your needs</b><span class="chips2"><em>Your reports</em><em>Your way of billing</em><em>Your logo</em></span></div></div>
+      <span class="op">=</span>
+      <div class="tile own">${ic("seal-check")}<div><b>Your own portal</b><span>Built and set up only for you</span></div></div>
     </div>`,
   },
   auto: {
@@ -76,7 +77,7 @@ const CARDS = [
   {
     id: "portal", bg: "#0b1430", dark: true, kick: "The manager portal",
     title: "Your whole laundry on one screen.",
-    text: "On your phone or laptop, in English or Hindi, and set up the way your business works.",
+    text: "On your phone or laptop, in English or Hindi. Need more? We build your own version.",
     art: `<div class="chips">${[
       ["broadcast", "Live board"], ["navigation-arrow", "Auto-assigned pickups"], ["scales", "Weigh at pickup"], ["currency-inr", "Payments"],
       ["users-three", "Customers"], ["steering-wheel", "Driver pay"], ["drop", "Stock alerts"], ["chart-line-up", "Profit per order"],
@@ -273,11 +274,13 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
   .tl.now span { font-weight:700; } .tl.now .dot { background:#b45309; color:#fff; }
   .del .code span { font-size:30px; padding:4px 0; }
   /* customise */
-  .set .row { align-items:center; padding:6px 0; }
-  .set em { font-style:normal; font-size:12.5px; font-weight:600; padding:4px 10px; border-radius:999px; background:#eef3ff; color:#1f5eff; }
-  .set .sw { width:38px; height:22px; border-radius:999px; background:#1f5eff; position:relative; }
-  .set .sw::after { content:""; position:absolute; right:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#fff; }
-  .ask { margin-top:10px; padding:9px 12px; border-radius:10px; background:#fff7ed; color:#9a3412; font-size:13.5px; display:flex; gap:6px; align-items:center; }
+  .eq { width:440px; display:flex; flex-direction:column; align-items:stretch; gap:4px; }
+  .tile { display:flex; gap:14px; align-items:center; background:#fff; color:#0b1430; border-radius:16px; padding:14px 18px; box-shadow:0 16px 30px -14px rgb(0 0 0 / .5); }
+  .tile > i { font-size:30px; color:#1f5eff; flex-shrink:0; }
+  .tile b { display:block; font-size:17px; } .tile span { font-size:13px; color:#5b6686; }
+  .chips2 { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; } .chips2 em { font-style:normal; font-size:12px; font-weight:600; padding:3px 9px; border-radius:999px; background:#fff7ed; color:#9a3412; }
+  .tile.own { background:#1f5eff; color:#fff; box-shadow:0 18px 36px -12px rgb(31 94 255 / .7); } .tile.own > i { color:#fff; } .tile.own span { color:#dbe5ff; }
+  .op { align-self:center; font-size:24px; font-weight:800; line-height:1; opacity:.8; }
 </style></head><body>
 ${CARDS.map((c, i) => `<div class="card ${c.dark ? "" : "light"}" id="${c.id}" style="background:${c.bg}">
   <span class="num">${String(i + 1).padStart(2, "0")}</span>

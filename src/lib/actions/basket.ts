@@ -31,7 +31,7 @@ export async function requestBasket(_prev: FormState, formData: FormData): Promi
   // the phone is enough to reply; email is optional (only for the written confirmation)
   if (!rawPhone) return { error: "Please enter your mobile number." };
   const phone = normalizePhone(rawPhone);
-  if (!phone) return { error: "That mobile number doesn't look right. Try 98765 43210." };
+  if (!phone) return { error: "That mobile number doesn't look right. Please check it." };
   if (email && (!EMAIL.test(email) || email.length > 254)) return { error: "That email doesn't look right." };
   if (formData.get("consent") !== "yes") return { error: "Tick the box so we can contact you about your request." };
   const colour = BASKET_COLORS.find((c) => c.id === colourId);

@@ -61,7 +61,7 @@ export function GetBasket() {
                 <label htmlFor="br-phone" className={label}>
                   Mobile number <span className="text-critical">*</span>
                 </label>
-                <input id="br-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" required minLength={10} maxLength={16} enterKeyHint="next" className={field} />
+                <input id="br-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required minLength={10} maxLength={16} enterKeyHint="next" className={field} />
               </div>
               <div>
                 <label htmlFor="br-email" className={label}>

@@ -28,7 +28,7 @@ export async function submitLead(_prev: FormState, formData: FormData): Promise<
   if (business.length < 2 || business.length > 120) return { error: "Please enter your business name." };
   if (!Object.hasOwn(LEAD_KINDS, kind)) return { error: "Choose what kind of business it is." };
   const phone = normalizePhone(text(formData, "phone"));
-  if (!phone) return { error: "Please enter a valid mobile number, like 98765 43210." };
+  if (!phone) return { error: "Please enter a valid mobile number." };
   if (email && (!EMAIL.test(email) || email.length > 254)) return { error: "That email doesn't look right." };
   if (formData.get("consent") !== "yes") return { error: "Tick the box so our team can contact you." };
   if (!(await allow("leadIp", await clientIp()))) return { error: "We've already got your details. Our team will be in touch soon." };

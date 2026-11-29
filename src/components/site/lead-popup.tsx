@@ -140,7 +140,7 @@ export function LeadPopup() {
                 <label htmlFor="ld-phone" className={label}>
                   Mobile number <span className="text-critical">*</span>
                 </label>
-                <input id="ld-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" required minLength={10} maxLength={16} className={field} />
+                <input id="ld-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required minLength={10} maxLength={16} className={field} />
               </div>
               <div>
                 <label htmlFor="ld-email" className={label}>

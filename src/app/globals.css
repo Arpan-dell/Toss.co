@@ -55,7 +55,8 @@
 }
 
 [data-theme="light"] {
-  color-scheme: light;
+  /* "only": Chrome on Android otherwise repaints the light site dark ("darken websites") when the phone is in dark mode */
+  color-scheme: only light;
   --ink-rgb: 11 20 48;
   /* a soft, warm off-white: easier on the eyes than pure white (cards are a shade lighter, never #fff) */
   --bg: #f1eee8;

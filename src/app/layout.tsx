@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Geist_Mono, Noto_Sans_Devanagari, Outfit } from "next/font/google";
 import { Effects } from "@/components/effects";
 import { CookieNotice } from "@/components/cookie-notice";
-import { themeInitScript } from "@/components/theme-toggle";
+import { themeInitScript } from "@/lib/theme-init";
 import { LANG_COOKIE } from "@/lib/i18n";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -40,12 +40,9 @@ export const metadata: Metadata = {
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f1eee8" },
-    { media: "(prefers-color-scheme: dark)", color: "#100e0c" },
-  ],
-};
+// The site is light unless the visitor picks dark, whatever the phone's own setting, so the browser bar matches
+// the light page (a dark-mode phone used to get a near-black bar over a light page in Chrome).
+export const viewport: Viewport = { themeColor: "#f1eee8" };
 
 // <html lang> for screen readers and the browser's own translate offer: Hindi when the page is in Hindi. Set here
 // before paint because this layout is static and can't read the cookie.
